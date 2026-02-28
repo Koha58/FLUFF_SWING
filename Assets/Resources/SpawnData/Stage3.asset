@@ -205,3 +205,11 @@ MonoBehaviour:
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/YellowRabbit
     position: {x: 72.95, y: 63.72, z: 0}
+  - id: 49
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: -25.5, y: 2.74, z: 0}
+  - id: 50
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 0.48, y: -0.16, z: 0}

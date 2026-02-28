@@ -14,7 +14,11 @@ public class SpawnManagerWithPool : MonoBehaviour
     public Transform player;
 
     /// <summary>プレイヤーからのスポーン有効範囲</summary>
-    private float spawnRange = 70f;
+    [SerializeField] private float spawnRangeDefault = 70f;
+    [SerializeField] private float despawnRangeDefault = 70f;
+
+    [SerializeField] private float spawnRangeSpool = 120f;     // 早めに出す
+    [SerializeField] private float despawnRangeSpool = 200f;   // かなり遠くまで残す
 
     /// <summary>現在のシーン用の SpawnDataSO</summary>
     private SpawnDataSO spawnData;
@@ -60,12 +64,17 @@ public class SpawnManagerWithPool : MonoBehaviour
         foreach (var entry in spawnData.entries)
         {
             // プレイヤーとスポーンポイントの距離を判定（固定）
-            float distanceToSpawnPoint = Vector3.Distance(player.position, entry.position);
-            bool inRangeOfSpawnPoint = distanceToSpawnPoint <= spawnRange; // スポーンポイントが範囲内か
+            float distance = Vector3.Distance(player.position, entry.position);
+
+            float spawnRange = GetSpawnRange(entry);
+            float despawnRange = GetDespawnRange(entry);
+
+            bool canSpawn = distance <= spawnRange;
+            bool shouldDespawnByDistance = distance > despawnRange;
 
             // --- 🎯 生成判定 ---
             // defeatedButInRangeIds に含まれていないことを確認
-            if (inRangeOfSpawnPoint && !spawnedObjects.ContainsKey(entry.id) && !defeatedButInRangeIds.Contains(entry.id))
+            if (canSpawn && !spawnedObjects.ContainsKey(entry.id) && !defeatedButInRangeIds.Contains(entry.id))
             {
                 var newObj = SpawnFromPool(entry);
                 if (newObj != null) spawnedObjects.Add(entry.id, newObj);
@@ -80,11 +89,11 @@ public class SpawnManagerWithPool : MonoBehaviour
                 if (entry.type.Equals("coin", StringComparison.OrdinalIgnoreCase))
                 {
                     // Coin (固定) → スポーンポイントが範囲外なら回収
-                    shouldDespawn = !inRangeOfSpawnPoint;
+                    shouldDespawn = shouldDespawnByDistance;
                 }
                 else if (entry.type.Equals("enemy", StringComparison.OrdinalIgnoreCase))
                 {
-                    shouldDespawn = !inRangeOfSpawnPoint;
+                    shouldDespawn = shouldDespawnByDistance;
                 }
 
                 if (shouldDespawn)
@@ -99,7 +108,7 @@ public class SpawnManagerWithPool : MonoBehaviour
             if (defeatedButInRangeIds.Contains(entry.id))
             {
                 // スポーンポイントが範囲外になったら、ブロックを解除（再スポーン可能にする）
-                if (!inRangeOfSpawnPoint)
+                if (distance > despawnRange)
                 {
                     defeatedButInRangeIds.Remove(entry.id);
                     Debug.Log($"[SpawnManager] Entry ID {entry.id} respawn block lifted.");
@@ -218,5 +227,47 @@ public class SpawnManagerWithPool : MonoBehaviour
         Debug.Log($"[SpawnManager] Entry ID {entryId} consumed/destroyed. Blocking respawn until player leaves range.");
     }
 
+    /// <summary>
+    /// 指定されたエントリの「スポーン判定距離」を返す。
+    /// 敵以外（coinなど）はデフォルト距離を使用。
+    /// Spool（砲台）の場合のみ、専用の広いスポーン距離を使用する。
+    /// </summary>
+    private float GetSpawnRange(SpawnDataEntry entry)
+    {
+        // enemyタイプ以外（例：coin）はデフォルト距離
+        if (!entry.type.Equals("enemy", StringComparison.OrdinalIgnoreCase))
+            return spawnRangeDefault;
 
+        // prefabName からファイル名のみ取得（パス除去）
+        string enemyName = System.IO.Path.GetFileName(entry.prefabName);
+
+        // Spool（砲台）の場合は広いスポーン距離を使用
+        if (enemyName.Equals("Spool", StringComparison.OrdinalIgnoreCase))
+            return spawnRangeSpool;
+
+        // それ以外の敵は通常距離
+        return spawnRangeDefault;
+    }
+
+    /// <summary>
+    /// 指定されたエントリの「デスポーン（回収）判定距離」を返す。
+    /// 敵以外はデフォルト距離を使用。
+    /// Spoolのみ、より遠くまで残るよう専用の距離を使用する。
+    /// </summary>
+    private float GetDespawnRange(SpawnDataEntry entry)
+    {
+        // enemyタイプ以外（例：coin）はデフォルト距離
+        if (!entry.type.Equals("enemy", StringComparison.OrdinalIgnoreCase))
+            return despawnRangeDefault;
+
+        // prefabName から敵名を取得
+        string enemyName = System.IO.Path.GetFileName(entry.prefabName);
+
+        // Spool（砲台）は消えにくくするため広いデスポーン距離を使用
+        if (enemyName.Equals("Spool", StringComparison.OrdinalIgnoreCase))
+            return despawnRangeSpool;
+
+        // それ以外の敵は通常距離
+        return despawnRangeDefault;
+    }
 }

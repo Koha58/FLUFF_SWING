@@ -513,7 +513,8 @@ public class WireActionScript : MonoBehaviour
         Vector3 mouseWorldPos = GetMouseWorldPosition();
 
         // 点判定で接続可能な地形を探す (Groundレイヤーのみ)
-        RaycastHit2D initialHit = Physics2D.Raycast(mouseWorldPos, Vector2.zero, PreviewLineRaycastDistance, LayerMask.GetMask("Ground"));
+        int mask = LayerMask.GetMask("Ground", "WireConnectable");
+        RaycastHit2D initialHit = Physics2D.Raycast(mouseWorldPos, Vector2.zero, 0f, mask);
 
         if (initialHit.collider != null)
         {
@@ -541,7 +542,7 @@ public class WireActionScript : MonoBehaviour
                 RaycastHit2D surfaceHit = Physics2D.Raycast(connectPoint - directionToHit * 0.05f,
                                                             directionToHit,
                                                             0.1f,
-                                                            LayerMask.GetMask("Ground"));
+                                                            mask);
 
                 if (surfaceHit.collider != null && surfaceHit.collider.gameObject == hitObj)
                 {
@@ -597,7 +598,7 @@ public class WireActionScript : MonoBehaviour
     /// </summary>
     private bool TryGetSurfacePointOnGround(Vector2 mouseWorld, out RaycastHit2D surfaceHit)
     {
-        int mask = LayerMask.GetMask("Ground");
+        int mask = LayerMask.GetMask("Ground", "WireConnectable");
 
         // 1) その点に重なっているGroundコライダーを取得
         Collider2D col = Physics2D.OverlapPoint(mouseWorld, mask);

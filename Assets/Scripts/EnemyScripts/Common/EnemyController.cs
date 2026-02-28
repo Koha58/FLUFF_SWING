@@ -112,6 +112,8 @@ public class EnemyController : MonoBehaviour, IDamageable
             return;
         }
 
+        GetComponent<SpoolCannonEnemy>()?.OnHpChanged(currentHP);
+
         // 開始ステートを決定
         if (stateMachineSO.usesMove && stateMachineSO.moveState != null)
         {
@@ -149,6 +151,8 @@ public class EnemyController : MonoBehaviour, IDamageable
 
         // HPを減少
         currentHP -= damage;
+
+        GetComponent<SpoolCannonEnemy>()?.OnHpChanged(currentHP);
 
         // HPが0以下になったら死亡ステートに遷移
         if (currentHP <= 0)
