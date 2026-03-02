@@ -17,199 +17,334 @@ MonoBehaviour:
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/BlueRabbit
     position: {x: 59.74, y: 80.02, z: 0}
+    dir: 0
   - id: 2
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/YellowRabbit
     position: {x: 58.66, y: 80.02, z: 0}
+    dir: 0
   - id: 3
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/Bird
     position: {x: 65.6, y: 82.85, z: 0}
+    dir: 0
   - id: 4
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 28.09, y: -0.43, z: 0}
+    dir: 0
   - id: 5
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/Mole
     position: {x: 55.74, y: 79.57, z: 0}
+    dir: 0
   - id: 6
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 0.48, y: -0.04, z: 0}
+    dir: 0
   - id: 7
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 13.82, y: -0.25, z: 0}
+    dir: 0
   - id: 8
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 27.62, y: 1.66, z: 0}
+    dir: 0
   - id: 9
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 45.79, y: 2.06, z: 0}
+    dir: 0
   - id: 10
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 48.48, y: 1, z: 0}
+    dir: 0
   - id: 11
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 64.67, y: 2.47, z: 0}
+    dir: 0
   - id: 12
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 68.85, y: 0.95, z: 0}
+    dir: 0
   - id: 13
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 75.89, y: -0.6, z: 0}
+    dir: 0
   - id: 14
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 75.77, y: 6.4, z: 0}
+    dir: 0
   - id: 15
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 75.67, y: 13.3, z: 0}
+    dir: 0
   - id: 16
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76, y: 28.2, z: 0}
+    dir: 0
   - id: 17
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 75.8, y: 63.7, z: 0}
+    dir: 0
   - id: 18
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76.1, y: 51.6, z: 0}
+    dir: 0
   - id: 19
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76.04, y: 68.34, z: 0}
+    dir: 0
   - id: 20
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76.12, y: 73.47, z: 0}
+    dir: 0
   - id: 21
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 82.56, y: 82.13, z: 0}
+    dir: 0
   - id: 22
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 74.99, y: 81.86, z: 0}
+    dir: 0
   - id: 23
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 69.96, y: 80.49, z: 0}
+    dir: 0
   - id: 24
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 67.93, y: 80.46, z: 0}
+    dir: 0
   - id: 25
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 65.89, y: 80.47, z: 0}
+    dir: 0
   - id: 26
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 36.68, y: 80.44, z: 0}
+    dir: 0
   - id: 27
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 9.19, y: 80.66, z: 0}
+    dir: 0
   - id: 28
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: -1.9, y: 76, z: 0}
+    dir: 0
   - id: 29
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 2.8999999, y: 72.2, z: 0}
+    dir: 0
   - id: 30
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 17.1, y: 40.72, z: 0}
+    dir: 0
   - id: 31
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 75.9, y: 20.8, z: 0}
+    dir: 0
   - id: 32
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76, y: 32.1, z: 0}
+    dir: 0
   - id: 33
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 76.1, y: 41.5, z: 0}
+    dir: 0
   - id: 34
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 86.2, y: 52.1, z: 0}
+    dir: 0
   - id: 35
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: 86.3, y: 76.2, z: 0}
+    dir: 0
   - id: 36
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: -4.7, y: 24.4, z: 0}
+    dir: 0
   - id: 37
     type: coin
     prefabName: SpawnPrefabs/CoinPrefab/Coin
     position: {x: -20.75, y: -0.99, z: 0}
+    dir: 0
   - id: 38
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/BlueRabbit
     position: {x: 31.9, y: 57.56, z: 0}
+    dir: 0
   - id: 39
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/YellowRabbit
     position: {x: 32.93, y: 57.56, z: 0}
+    dir: 0
   - id: 40
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 71, y: 43.3, z: 0}
+    dir: 0
   - id: 41
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 83.27, y: 20.4, z: 0}
+    dir: 0
   - id: 42
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: -7.1, y: 86.27, z: 0}
+    dir: 0
   - id: 43
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 41.86, y: 72.01, z: 0}
+    dir: 0
   - id: 44
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 28.6, y: 72, z: 0}
+    dir: 0
   - id: 45
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/RedPanda
     position: {x: 9.2, y: 72.01, z: 0}
+    dir: 0
   - id: 46
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/BlueRabbit
     position: {x: 80.07, y: 50.48, z: 0}
+    dir: 0
   - id: 47
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/YellowRabbit
     position: {x: 72.91, y: 33.14, z: 0}
+    dir: 0
   - id: 48
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/YellowRabbit
     position: {x: 72.95, y: 63.72, z: 0}
+    dir: 0
   - id: 49
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/Spool
     position: {x: -25.5, y: 2.74, z: 0}
+    dir: 4
   - id: 50
     type: enemy
     prefabName: SpawnPrefabs/EnemyPrefab/Spool
-    position: {x: 0.48, y: -0.16, z: 0}
+    position: {x: 20.42, y: 4.42, z: 0}
+    dir: 2
+  - id: 51
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 36.73, y: 4.31, z: 0}
+    dir: 2
+  - id: 52
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 55.09, y: 4.33, z: 0}
+    dir: 2
+  - id: 53
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 60.27, y: 4.36, z: 0}
+    dir: 2
+  - id: 54
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 80.07, y: 11.77, z: 0}
+    dir: 3
+  - id: 55
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 65.3, y: 19.05, z: 0}
+    dir: 4
+  - id: 56
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 89.73, y: 25.13, z: 0}
+    dir: 3
+  - id: 57
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 65.26, y: 29.2, z: 0}
+    dir: 4
+  - id: 58
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 89.79, y: 45.52, z: 0}
+    dir: 3
+  - id: 59
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 65.3, y: 57.85, z: 0}
+    dir: 4
+  - id: 60
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 88.71, y: 69.02, z: 0}
+    dir: 3
+  - id: 61
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 75.62, y: -4.4, z: 0}
+    dir: 1
+  - id: 62
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 83.99, y: 83.8, z: 0}
+    dir: 2
+  - id: 63
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 30.54, y: 84.98, z: 0}
+    dir: 2
+  - id: 64
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: -3.01, y: 84.97, z: 0}
+    dir: 2
+  - id: 65
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 1.04, y: 56.37, z: 0}
+    dir: 2
+  - id: 66
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: -11.22, y: 27.88, z: 0}
+    dir: 2
+  - id: 67
+    type: enemy
+    prefabName: SpawnPrefabs/EnemyPrefab/Spool
+    position: {x: 11.19, y: -4.46, z: 0}
+    dir: 1

@@ -15,7 +15,8 @@ public class EnemyStateMachineSO : ScriptableObject
 
     [Header("状態オブジェクト")]
     public EnemyMoveStateSO moveState;     // 移動状態の設定データ
-    public EnemyAttackStateSO attackState; // 攻撃状態の設定データ
+    [SerializeField] private EnemyStateSO attackState;
+    public EnemyStateSO AttackState => attackState;// 攻撃状態の設定データ
     public EnemyCutWireStateSO cutState;    // ワイヤー切断状態の設定データ
     public EnemyDeadStateSO deadState;     // 死亡状態の設定データ
 }

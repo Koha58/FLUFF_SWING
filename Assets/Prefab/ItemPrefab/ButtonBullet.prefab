@@ -172,9 +172,11 @@ MonoBehaviour:
   lifeTime: 100
   damage: 1
   smokeObject: {fileID: 7388637846666076609}
-  smokeDelay: 1
+  smokeDelay: 0.5
   fallGravity: 3
   returnAfterFall: 2
+  hitGroundSE: {fileID: 8300000, guid: 7cba4bd6331af3d4c82bb426449f64a8, type: 3}
+  hitSeVolume: 1
 --- !u!1 &7388637846666076609
 GameObject:
   m_ObjectHideFlags: 0

@@ -78,23 +78,43 @@ public class SceneMarkersToExcel : EditorWindow
         FileInfo file = new FileInfo(savePath);
         using (var package = new ExcelPackage(file))
         {
-            // 既存シートを取得、なければ新規作成
             var sheet = package.Workbook.Worksheets[scene.name] ?? package.Workbook.Worksheets.Add(scene.name);
-            sheet.Cells.Clear(); // 既存データをクリア
 
-            // ヘッダー行作成
-            sheet.Cells[1, 1].Value = "ID";        // Marker ID
-            sheet.Cells[1, 2].Value = "Type";      // Marker タイプ
-            sheet.Cells[1, 3].Value = "PrefabName"; // プレハブ名
-            sheet.Cells[1, 4].Value = "PosX";      // X座標
-            sheet.Cells[1, 5].Value = "PosY";      // Y座標
-            sheet.Cells[1, 6].Value = "PosZ";      // Z座標
+            // ★既存のDir列を「ID→Dir」で退避（Clearする前に！）
+            var existingDirById = new Dictionary<int, string>();
+            if (sheet.Dimension != null)
+            {
+                int lastRow = sheet.Dimension.End.Row;
+                for (int row = 2; row <= lastRow; row++)
+                {
+                    object idObj = sheet.Cells[row, 1].Value;
+                    if (idObj == null) continue;
 
-            // データ行を書き込み
+                    if (int.TryParse(idObj.ToString(), out int id))
+                    {
+                        string dir = sheet.Cells[row, 7].Text?.Trim() ?? "";
+                        if (!existingDirById.ContainsKey(id))
+                            existingDirById.Add(id, dir);
+                    }
+                }
+            }
+
+            sheet.Cells.Clear(); // 全消去（してもOK。退避してるので復元できる）
+
+            // ヘッダー
+            sheet.Cells[1, 1].Value = "ID";
+            sheet.Cells[1, 2].Value = "Type";
+            sheet.Cells[1, 3].Value = "PrefabName";
+            sheet.Cells[1, 4].Value = "PosX";
+            sheet.Cells[1, 5].Value = "PosY";
+            sheet.Cells[1, 6].Value = "PosZ";
+            sheet.Cells[1, 7].Value = "Dir";
+
+            // データ行
             for (int i = 0; i < markers.Length; i++)
             {
                 var m = markers[i];
-                int row = i + 2; // ヘッダー下から開始
+                int row = i + 2;
 
                 sheet.Cells[row, 1].Value = m.id;
                 sheet.Cells[row, 2].Value = m.type;
@@ -102,16 +122,22 @@ public class SceneMarkersToExcel : EditorWindow
                 sheet.Cells[row, 4].Value = m.transform.position.x;
                 sheet.Cells[row, 5].Value = m.transform.position.y;
                 sheet.Cells[row, 6].Value = m.transform.position.z;
+
+                // ★Markerが未設定(None)なら、既存ExcelのDirを維持する
+                string newDir = ToExcelDir(m.dir);
+                if (string.IsNullOrEmpty(newDir) && existingDirById.TryGetValue(m.id, out var oldDir))
+                    newDir = oldDir;
+
+                sheet.Cells[row, 7].Value = newDir;
             }
 
-            // 列幅自動調整
             sheet.Cells.AutoFitColumns();
             package.Save();
-
-            // ---------------- 5. シート並び替え ----------------
-            SortSheetsByStageNumber(savePath);
-            package.Save();
         }
+
+        // ---------------- 5. シート並び替え ----------------
+        SortSheetsByStageNumber(savePath);
+        
 
         // エディタに変更を反映
         AssetDatabase.Refresh();
@@ -138,7 +164,8 @@ public class SceneMarkersToExcel : EditorWindow
                 id = m.id,
                 type = m.type,
                 prefabName = m.prefabName,
-                position = m.transform.position
+                position = m.transform.position,
+                dir = m.dir
             });
         }
 
@@ -194,4 +221,13 @@ public class SceneMarkersToExcel : EditorWindow
             }
         }
     }
+
+    private static string ToExcelDir(SpawnDir dir) => dir switch
+    {
+        SpawnDir.Up => "U",
+        SpawnDir.Down => "D",
+        SpawnDir.Left => "L",
+        SpawnDir.Right => "R",
+        _ => "" // Noneは空欄
+    };
 }

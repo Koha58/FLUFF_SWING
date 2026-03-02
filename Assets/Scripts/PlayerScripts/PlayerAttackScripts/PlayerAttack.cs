@@ -31,6 +31,10 @@ public class PlayerAttack : MonoBehaviour, IDamageable
     [SerializeField] private AudioClip rangedAttackSE;  // 遠距離攻撃SE
     [SerializeField] private AudioClip damageSE;        // 被ダメージSE
 
+    [Header("▼ Target Icon Offset")]
+    [SerializeField] private float targetIconUpOffset = 1.0f;
+    [SerializeField] private float targetIconDownOffset = -1.0f;
+
     #endregion
 
 
@@ -214,9 +218,18 @@ public class PlayerAttack : MonoBehaviour, IDamageable
             {
                 // アイコンの位置をターゲット敵の頭上などに設定
                 // ここではターゲットのY座標にオフセット(例: 1.0f)を加算しています
-                Vector3 iconPosition = targetTransform.position + Vector3.up * 1.0f;
+                // 敵のdirを見て上下オフセットを決める
+                float yOffset = targetIconUpOffset;
 
+                var spool = targetTransform.GetComponent<SpoolCannonEnemy>();
+                if (spool != null && spool.CurrentDir == SpawnDir.Down)
+                {
+                    yOffset = targetIconDownOffset;
+                }
+
+                Vector3 iconPosition = targetTransform.position + Vector3.up * yOffset;
                 currentTargetIcon.transform.position = iconPosition;
+
                 if (!currentTargetIcon.activeSelf)
                 {
                     currentTargetIcon.SetActive(true);

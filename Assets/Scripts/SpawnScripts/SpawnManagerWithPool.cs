@@ -147,6 +147,13 @@ public class SpawnManagerWithPool : MonoBehaviour
                         enemyCtrl.PatrolStartX = entry.position.x;
                         enemyCtrl.Direction = -1; // 初期方向も強制
                     }
+
+                    // Spoolだけ向きを反映
+                    if (enemyName.Equals("Spool", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var spool = enemy.GetComponent<SpoolCannonEnemy>();
+                        if (spool != null) spool.SetFireDirection(entry.dir);
+                    }
                 }
 
                 return enemy.gameObject;

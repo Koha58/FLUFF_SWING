@@ -119,9 +119,9 @@ public class EnemyController : MonoBehaviour, IDamageable
         {
             stateMachine.ChangeState(stateMachineSO.moveState); // 移動ステート開始
         }
-        else if (stateMachineSO.attackState != null)
+        else if (stateMachineSO.AttackState != null)
         {
-            stateMachine.ChangeState(stateMachineSO.attackState); // 攻撃ステート開始
+            stateMachine.ChangeState(stateMachineSO.AttackState); // 攻撃ステート開始
         }
         else
         {
@@ -360,7 +360,7 @@ public class EnemyController : MonoBehaviour, IDamageable
     public void SwitchToAttack()
     {
         DisableMovementByAnimation();               // 攻撃中は移動不可
-        stateMachine.ChangeState(stateMachineSO.attackState);
+        stateMachine.ChangeState(stateMachineSO.AttackState);
     }
 
     /// <summary>

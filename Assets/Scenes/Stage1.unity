@@ -39625,6 +39625,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 1455774592}
+  spawnRangeDefault: 70
+  despawnRangeDefault: 70
+  spawnRangeSpool: 120
+  despawnRangeSpool: 200
 --- !u!4 &1057728925
 Transform:
   m_ObjectHideFlags: 0
@@ -42131,6 +42135,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5564579010337329505, guid: a0c13be280628b64b8fe692923c95749, type: 3}
       propertyPath: GetLifeSE
+      value: 
+      objectReference: {fileID: 8300000, guid: 78088c366b8ac3d4bb6bde14ded71bbc, type: 3}
+    - target: {fileID: 5564579010337329505, guid: a0c13be280628b64b8fe692923c95749, type: 3}
+      propertyPath: getLifeSE
       value: 
       objectReference: {fileID: 8300000, guid: 78088c366b8ac3d4bb6bde14ded71bbc, type: 3}
     - target: {fileID: 5564579010337329505, guid: a0c13be280628b64b8fe692923c95749, type: 3}

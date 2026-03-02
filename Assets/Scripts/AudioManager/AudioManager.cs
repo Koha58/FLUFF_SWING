@@ -55,6 +55,15 @@ public class AudioManager : MonoBehaviour
 
     private const float TEST_SE_COOLDOWN = 0.2f; // テストSEの再生間隔
 
+    // ---- Distance SE Common ----
+    private const float DISTANCE_SE_MIN_VOLUME = 0.02f;
+
+    // ---- Spool Fire SE Control ----
+    private const int SPOOL_FIRE_MAX_PER_FRAME = 3;
+
+    private int spoolFireFrame = -1;
+    private int spoolFireCountThisFrame = 0;
+
     //====================================================================
     // 🔒 内部変数
     //====================================================================
@@ -249,6 +258,8 @@ public class AudioManager : MonoBehaviour
     //====================================================================
     private void SetBGMVolume(float value)
     {
+        if (audioMixer == null) return;
+
         // 値を安全範囲にクランプ
         float clamped = Mathf.Clamp(value, VOLUME_MIN, VOLUME_MAX);
 
@@ -261,6 +272,7 @@ public class AudioManager : MonoBehaviour
 
     private void SetSEVolume(float value)
     {
+        if (audioMixer == null) return;
         float clamped = Mathf.Clamp(value, VOLUME_MIN, VOLUME_MAX);
         float decibel = Mathf.Log10(clamped) * DECIBEL_MULTIPLIER;
         audioMixer.SetFloat(MIXER_PARAM_SE_VOLUME, decibel);
@@ -353,5 +365,65 @@ public class AudioManager : MonoBehaviour
     {
         // 標準音量 1.0f でカスタム音量オーバーロードを呼び出す
         PlaySE(clipName, 1.0f);
+    }
+
+    /// <summary>
+    /// Spool（大砲）発射SE：距離減衰＋同フレーム同時発音数制限つき
+    /// タイミングは呼び出し側（Spool側）に依存。ここでは「鳴らす/鳴らさない」だけ判断する。
+    /// </summary>
+    public void PlaySpoolFireSE(AudioClip clip, Vector3 emitterPos, Transform listener,
+                               float maxDistance = 18f, float baseVolume = 1f)
+    {
+        if (clip == null || seSource == null || listener == null) return;
+
+        // フレーム単位の上限管理
+        int f = Time.frameCount;
+        if (spoolFireFrame != f)
+        {
+            spoolFireFrame = f;
+            spoolFireCountThisFrame = 0;
+        }
+
+        if (spoolFireCountThisFrame >= SPOOL_FIRE_MAX_PER_FRAME)
+            return;
+
+        // 距離判定
+        float dist = Vector3.Distance(emitterPos, listener.position);
+        if (dist > maxDistance) return;
+
+        // 距離減衰（線形）
+        float t = dist / maxDistance;          // 0..1
+        float vol = baseVolume * (1f - t);
+
+        if (vol < DISTANCE_SE_MIN_VOLUME) return;
+
+        spoolFireCountThisFrame++;
+
+        // 既存の PlaySE(clip, volume) を利用
+        PlaySE(clip, vol);
+    }
+
+    /// <summary>
+    /// 距離によって鳴らす／鳴らさないを制御するSE再生
+    /// maxDistanceを超えたら再生しない。
+    /// 距離に応じて音量を線形減衰させる。
+    /// </summary>
+    public void PlaySEWithDistance(AudioClip clip, Vector3 emitterPos, Transform listener,
+                                   float maxDistance = 6f, float baseVolume = 1f)
+    {
+        if (clip == null || seSource == null || listener == null) return;
+
+        float dist = Vector3.Distance(emitterPos, listener.position);
+
+        if (dist > maxDistance)
+            return;
+
+        // 線形減衰（0〜1）
+        float t = dist / maxDistance;
+        float volume = baseVolume * (1f - t);
+
+        if (volume < DISTANCE_SE_MIN_VOLUME) return;
+
+        PlaySE(clip, volume);
     }
 }

@@ -1,5 +1,14 @@
 using UnityEngine;
 
+public enum SpawnDir
+{
+    None,
+    Up,
+    Down,
+    Left,
+    Right
+}
+
 /// <summary>
 /// 1つのスポーン情報を表すクラス（敵・アイテムなど）。
 /// ScriptableObject内で使用されるデータ構造。
@@ -23,6 +32,11 @@ public class SpawnDataEntry
     /// スポーン位置（ワールド座標）。
     /// </summary>
     public Vector3 position;
+
+    /// <summary>
+    /// 発射方向（R/L/U/D）
+    /// </summary>
+    public SpawnDir dir;
 }
 
 

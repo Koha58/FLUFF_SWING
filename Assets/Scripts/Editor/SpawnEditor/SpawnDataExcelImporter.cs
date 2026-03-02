@@ -91,23 +91,34 @@ public class SpawnDataExcelImporter : EditorWindow
 
                 try
                 {
-                    // Excelの行データをSpawnDataEntryに変換
                     SpawnDataEntry entry = new SpawnDataEntry();
-                    entry.id = reader.GetInt32(0); // ID
-                    entry.type = reader.GetString(1).Trim(); // 種類
-                    entry.prefabName = reader.GetString(2).Trim(); // プレハブ名
 
-                    // 座標データを取得
+                    entry.id = reader.GetInt32(0);
+                    entry.type = reader.GetString(1).Trim();
+                    entry.prefabName = reader.GetString(2).Trim();
+
                     float x = float.Parse(reader.GetValue(3).ToString());
                     float y = float.Parse(reader.GetValue(4).ToString());
                     float z = float.Parse(reader.GetValue(5).ToString());
-
                     entry.position = new Vector3(x, y, z);
-                    entries.Add(entry); // リストに追加
+
+                    // Dir（任意列）: 空欄なら None
+                    entry.dir = SpawnDir.None;
+
+                    if (reader.FieldCount >= 7) // Dir列が存在するときだけ読む
+                    {
+                        var cell = reader.GetValue(6);
+                        string s = cell?.ToString().Trim().ToUpperInvariant();
+
+                        // 空欄なら None のまま
+                        if (!string.IsNullOrEmpty(s))
+                            entry.dir = ParseDir(s); // "U/D/L/R" or "UP/DOWN/LEFT/RIGHT"
+                    }
+
+                    entries.Add(entry);
                 }
                 catch
                 {
-                    // データ解析に失敗した場合は警告を出力
                     Debug.LogWarning($"[{sheetName}] 行 {reader.Depth + 1} でデータ解析に失敗しました");
                 }
             }
@@ -115,18 +126,31 @@ public class SpawnDataExcelImporter : EditorWindow
             // エントリが無ければ次のシートへ
             if (entries.Count == 0) continue;
 
-            // ScriptableObjectを作成し、データを格納
-            var dataSO = ScriptableObject.CreateInstance<SpawnDataSO>();
-            dataSO.entries = entries.ToArray();
-
-            // 保存先のパスを作成
             string path = Path.Combine(saveFolder, $"{sheetName}.asset");
-            string dir = Path.GetDirectoryName(path);
-            if (!Directory.Exists(dir)) Directory.CreateDirectory(dir); // ディレクトリがなければ作成
+            string dirPath = Path.GetDirectoryName(path);
+            if (!Directory.Exists(dirPath))
+                Directory.CreateDirectory(dirPath);
 
-            // ScriptableObjectをアセットとして保存
-            AssetDatabase.CreateAsset(dataSO, path);
-            Debug.Log($"✅ シート「{sheetName}」→ {path} を生成しました（{entries.Count}件）");
+            // 既存SOを読み込む
+            var dataSO = AssetDatabase.LoadAssetAtPath<SpawnDataSO>(path);
+
+            if (dataSO == null)
+            {
+                // 新規作成
+                dataSO = ScriptableObject.CreateInstance<SpawnDataSO>();
+                dataSO.entries = entries.ToArray();
+                AssetDatabase.CreateAsset(dataSO, path);
+
+                Debug.Log($"🆕 新規作成: {sheetName} → {path} ({entries.Count}件)");
+            }
+            else
+            {
+                // ★既存を更新
+                dataSO.entries = entries.ToArray();
+                EditorUtility.SetDirty(dataSO);
+
+                Debug.Log($"🔄 更新: {sheetName} → {path} ({entries.Count}件)");
+            }
 
         } while (reader.NextResult()); // 次のシートへ
 
@@ -135,6 +159,32 @@ public class SpawnDataExcelImporter : EditorWindow
         AssetDatabase.Refresh();
 
         Debug.Log("✅ Excelの全シートをSpawnDataSOとして生成完了！");
+    }
+
+    private static SpawnDir ParseDir(string s)
+    {
+        switch (s)
+        {
+            case "U":
+            case "UP":
+                return SpawnDir.Up;
+
+            case "D":
+            case "DOWN":
+                return SpawnDir.Down;
+
+            case "L":
+            case "LEFT":
+                return SpawnDir.Left;
+
+            case "R":
+            case "RIGHT":
+                return SpawnDir.Right;
+
+            default:
+                Debug.LogWarning($"Invalid Dir value: '{s}' (use U/D/L/R). Using None.");
+                return SpawnDir.None;
+        }
     }
 }
 

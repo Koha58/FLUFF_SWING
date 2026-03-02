@@ -39,22 +39,36 @@ public class SpawnManager : MonoBehaviour
             switch (entry.type.ToLower())
             {
                 case "enemy":
-                    // prefabName からファイル名だけ抽出（例："Enemies/Goblin" → "Goblin"）
-                    string enemyName = System.IO.Path.GetFileName(entry.prefabName);
-                    // EnemyPoolから該当の敵をプールから取得し、指定位置に生成
-                    var enemy = EnemyPool.Instance.GetFromPool(enemyName, entry.position);
-                    enemy.ResetEnemy();
-                    if (enemy == null)
                     {
-                        // 取得に失敗した場合は警告ログを出す
-                        Debug.LogWarning($"Enemy取得失敗: {entry.prefabName}");
+                        string enemyName = System.IO.Path.GetFileName(entry.prefabName);
+
+                        var enemy = EnemyPool.Instance.GetFromPool(enemyName, entry.position);
+                        if (enemy == null)
+                        {
+                            Debug.LogWarning($"Enemy取得失敗: {entry.prefabName}");
+                            break;
+                        }
+
+                        // Resetはnullチェック後に
+                        enemy.ResetEnemy();
+
+                        // Spoolだけ dir を渡す
+                        if (enemyName.Equals("Spool", System.StringComparison.OrdinalIgnoreCase))
+                        {
+                            var spool = enemy.GetComponent<SpoolCannonEnemy>();
+                            if (spool != null)
+                            {
+                                spool.SetFireDirection(entry.dir);
+                            }
+                            else
+                                Debug.LogWarning("SpoolCannonEnemy が Spool に付いていません");
+                        }
+
+                        if (spawnParent != null)
+                            enemy.transform.parent = spawnParent;
+
+                        break;
                     }
-                    else if (spawnParent != null)
-                    {
-                        // 親Transformが設定されている場合はそこに子として配置
-                        enemy.transform.parent = spawnParent;
-                    }
-                    break;
 
                 case "coin":
                     // CoinPoolManagerからコインをプールから取得し、指定位置に生成
